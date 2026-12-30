@@ -119,12 +119,16 @@ Export ``DDE_BACKEND`` as ``tensorflow`` to specify TensorFlow 2.x backend. In a
 PyTorch backend
 ```````````````
 
-Export ``DDE_BACKEND`` as ``pytorch`` to specify PyTorch backend. In addition, if GPU is available, DeepXDE will set the default tensor type to cuda, so that all the tensors will be created on GPU as default:
+Export ``DDE_BACKEND`` as ``pytorch`` to specify PyTorch backend. In addition, if GPU is available, DeepXDE will set the default tensor type to CUDA, followed by Intel XPU and Apple MPS, so that all the tensors will be created on GPU as default:
 
 .. code:: python
 
     if torch.cuda.is_available():
         torch.set_default_device("cuda")
+    elif hasattr(torch, "xpu") and torch.xpu.is_available():
+        torch.set_default_device("xpu")
+    elif torch.backends.mps.is_available():
+        fallback_device = torch.get_default_device()
 
 JAX backend
 ```````````
